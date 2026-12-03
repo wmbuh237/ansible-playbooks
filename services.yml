@@ -1,0 +1,27 @@
+---
+- name: Apache Web Server
+  hosts: webservers
+  become: true
+  tasks:
+      - name: Install the httpd package
+        ansible.builtin.dnf:
+          name: httpd
+          state: present
+      - name: Start and enable the httpd service
+        ansible.builtin.service:
+          name: httpd
+          state: started
+          enabled: yes
+- name: Firewall
+  hosts: webservers
+  become: true
+  tasks:
+      - name: install the firewalld package
+        ansible.builtin.dnf:
+          name: firewalld
+          state: present
+      - name: Start and enable the firewalld service
+        ansible.builtin.service:
+          name: firewalld
+          state: started
+          enabled: yes

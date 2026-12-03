@@ -1,0 +1,14 @@
+---
+- name: Creating users with a loop
+  hosts: all
+  become: true
+  tasks:
+    - name: creating users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        shell: /bin/bash
+      loop:
+        - alex
+        - brianna
+        - charles
+

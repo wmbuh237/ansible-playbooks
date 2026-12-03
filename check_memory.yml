@@ -1,0 +1,10 @@
+---
+- name: Displaying system's total memory
+  hosts: all
+  become: true
+
+  tasks: 
+    - name: Display memory
+      ansible.builtin.debug:
+        msg: "System total memory is {{ ansible_memtotal_mb }} MB"
+      when: ansible_memtotal_mb > 1000

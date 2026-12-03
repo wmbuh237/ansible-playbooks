@@ -1,0 +1,30 @@
+---
+- name: Using Task Handlers to Start Services
+  hosts: all
+  become: true
+ 
+  tasks: 
+    - name: Install the httpd package
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+    - name: Copying html file
+      ansible.builtin.copy:
+        content: |
+          <html>
+          <body>
+            <h1>Welcome to my Ansible Web Server</h1>
+            <p>This server is configured using Ansible.</p>
+          </body>
+          </html>
+        dest: /var/www/html/index.html
+        mode: '0644'
+      notify: start httpd service
+
+  handlers:
+    - name: start httpd service
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
+
+

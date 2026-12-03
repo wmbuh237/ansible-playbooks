@@ -1,0 +1,19 @@
+---
+- name: Install and Update Packages
+  hosts: dev
+  become: true
+  vars:
+    package: "@RPM Development Tools"
+  tasks:
+    - name: Install the latest vim package
+      ansible.builtin.dnf:
+        name: vim
+        state: latest
+    - name: Install package
+      ansible.builtin.dnf:
+        name: "{{package}}"
+        state: present
+    - name: Update all packages
+      ansible.builtin.dnf:
+        name: "*"
+        state: present

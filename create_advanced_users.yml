@@ -1,0 +1,24 @@
+---
+- name: Creating Users with a Loop
+  hosts: all
+  become: true
+  tasks:
+    - name: creating multiple users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        shell: "{{ item.shell }}"
+        comment: "{{ item.comment }}"
+        state: present
+
+      loop:
+        - name: scurry
+          shell: /bin/bash
+          comment: Stephen Curry
+
+        - name: ljames
+          shell: /bin/bash
+          comment: Lebron James
+
+        - name: kdurant
+          shell: /bin/bash
+          comment: Kevin Durant

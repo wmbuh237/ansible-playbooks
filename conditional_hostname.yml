@@ -1,0 +1,13 @@
+
+---
+- name: Create a file on specific hosts
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create special.txt on test group
+      ansible.builtin.file:
+        path: /etc/special.txt
+        state: touch
+      when: "'test' in group_names"
+

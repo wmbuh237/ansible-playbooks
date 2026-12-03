@@ -1,0 +1,12 @@
+---
+- name: Defining and using variables
+  hosts: localhost
+  vars: 
+    f_name: winston
+    l_name: mbuh
+    age: 27
+  tasks:
+    - name: display msg
+      ansible.builtin.debug:
+        msg: "My name is {{ f_name }} {{ l_name }} and I am {{ age }} years old"
+
